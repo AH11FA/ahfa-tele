@@ -3,6 +3,8 @@
 import Image from "next/image"
 import {useState, useEffect} from "react";
 
+// import WebApp from "@twa-dev/sdk"
+
 type UserDataProps = {
     id: number;
     first_name: string;
@@ -27,17 +29,53 @@ export default function Home() {
     //     }
     // }, [WebApp.initDataUnsafe?.user])
 
+    // useEffect(() => {
+    //     const loadWebApp = async () => {
+    //         const { default: WebApp } = await import("@twa-dev/sdk")
+    //
+    //         if (WebApp?.initDataUnsafe?.user) {
+    //             setUserData(WebApp.initDataUnsafe.user as UserDataProps)
+    //         }
+    //     }
+    //
+    //     void loadWebApp()
+    // }, [])
+
+    // useEffect(() => {
+    //     WebApp.ready()
+    //     WebApp.expand()
+    //
+    //     const user = WebApp.initDataUnsafe?.user
+    //
+    //     // if (user) {
+    //     //     setUserData(user as UserDataProps)
+    //     // }
+    //
+    //     if (user) {
+    //         queueMicrotask(() => {
+    //             setUserData(user as UserDataProps)
+    //         })
+    //     }
+    //
+    // }, [])
+
     useEffect(() => {
-        const loadWebApp = async () => {
-            const { default: WebApp } = await import("@twa-dev/sdk")
+        const init = async () => {
+            const { default: WebApp } = await import("@twa-dev/sdk");
 
-            if (WebApp?.initDataUnsafe?.user) {
-                setUserData(WebApp.initDataUnsafe.user as UserDataProps)
+            WebApp.ready();
+            WebApp.expand();
+
+            const user = WebApp.initDataUnsafe?.user;
+            if (user) {
+                queueMicrotask(() => {
+                    setUserData(user as UserDataProps);
+                });
             }
-        }
+        };
 
-        void loadWebApp()
-    }, [])
+        init();
+    }, []);
 
 
     return (
@@ -45,7 +83,7 @@ export default function Home() {
             {
                 userData ?
                     <div className="space-y-4">
-                        <h1>User Data</h1>
+                        <h1>User Info</h1>
                         {
                             userData?.photo_url && (
                                 <Image
