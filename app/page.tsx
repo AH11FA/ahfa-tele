@@ -102,7 +102,7 @@ export default function Home() {
                         </ul>
                     </div>
                     :
-                    <p>No Data</p>
+                    <p>No Info</p>
             }
         </main>
     );
